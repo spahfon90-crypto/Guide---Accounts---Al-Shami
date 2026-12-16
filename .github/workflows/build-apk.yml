@@ -29,18 +29,38 @@ jobs:
         run: |
           mkdir -p www
           cp -r * www/ 2>/dev/null || true
-          rm -rf www/www www/node_modules www/android www/.github 2>/dev/null || true
+          rm -rf www/www www/node_modules www/android www/.github www/assets www/icon.png 2>/dev/null || true
 
-      - name: Install Capacitor CLI and Core
+      - name: Prepare Capacitor icon asset
+        run: |
+          mkdir -p assets
+          if [ -f "icon.png" ]; then
+            cp icon.png assets/icon.png
+          elif [ -f "assets/icon.png" ]; then
+            echo "Using existing assets/icon.png"
+          else
+            echo "Warning: icon.png not found!"
+          fi
+
+      - name: Install Capacitor CLI, Core, and Assets
         run: |
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install -D @capacitor/assets
 
       - name: Initialize Capacitor Android project
         run: |
           npx cap init "Alshami Accounts Guide" "com.alshami.accountsguide" --web-dir=www
           npx cap add android
           npx cap copy android
+
+      - name: Generate App Icon from icon.png
+        run: |
+          if [ -f "assets/icon.png" ]; then
+            npx capacitor-assets generate --android
+          else
+            echo "Warning: assets/icon.png not found!"
+          fi
 
       - name: Build Debug APK
         run: |
