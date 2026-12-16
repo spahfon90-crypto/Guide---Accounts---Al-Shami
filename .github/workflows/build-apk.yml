@@ -23,7 +23,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
 
       - name: Prepare web assets folder (www)
         run: |
@@ -38,7 +38,7 @@ jobs:
 
       - name: Initialize Capacitor Android project
         run: |
-          npx cap init "Alshami App" "com.alshami.app" --web-dir=www
+          npx cap init "Alshami Accounts Guide" "com.alshami.accountsguide" --web-dir=www
           npx cap add android
           npx cap copy android
 
@@ -51,5 +51,5 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: alshami-debug-apk
+          name: alshami-accounts-guide-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
