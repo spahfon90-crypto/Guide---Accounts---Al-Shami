@@ -1,0 +1,255 @@
+/* =========================================================
+   إضافات دليل حسابات الشامي (غير متداخلة مع التصميم الأصلي)
+   تعمل بنظام الأسماء المعزولة (shami-ext-*) لحفظ شكل التطبيق
+   ========================================================= */
+
+.shami-ext-fab {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 9998;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.92);
+  color: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(6px);
+}
+
+.shami-ext-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 9999;
+  display: none;
+}
+
+.shami-ext-backdrop.open {
+  display: block;
+}
+
+.shami-ext-drawer {
+  position: fixed;
+  top: 0;
+  right: -340px;
+  width: 320px;
+  max-width: 88vw;
+  height: 100%;
+  background: #ffffff;
+  color: #1e293b;
+  z-index: 10000;
+  box-shadow: -6px 0 24px rgba(0, 0, 0, 0.18);
+  transition: right 0.25s ease;
+  overflow-y: auto;
+  padding: 18px 16px 32px;
+  font-family: inherit;
+  direction: rtl;
+  text-align: right;
+  box-sizing: border-box;
+}
+
+.shami-ext-drawer.open {
+  right: 0;
+}
+
+.shami-ext-drawer * {
+  box-sizing: border-box;
+}
+
+.shami-ext-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.shami-ext-title {
+  font-weight: 700;
+  font-size: 16px;
+  margin: 0;
+}
+
+.shami-ext-close {
+  background: #f1f5f9;
+  color: #0f172a;
+  border: none;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.shami-ext-section {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: #f8fafc;
+}
+
+.shami-ext-section h4 {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.shami-ext-label {
+  display: block;
+  font-size: 12px;
+  color: #475569;
+  margin-bottom: 4px;
+}
+
+.shami-ext-input,
+.shami-ext-textarea {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: inherit;
+  background: #ffffff;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.shami-ext-textarea {
+  min-height: 76px;
+  resize: vertical;
+  font-family: monospace;
+  font-size: 11.5px;
+}
+
+.shami-ext-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.shami-ext-btn {
+  flex: 1 1 auto;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.shami-ext-btn.primary {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+
+.shami-ext-btn.warn {
+  background: #b45309;
+  border-color: #b45309;
+  color: #ffffff;
+}
+
+.shami-ext-status {
+  font-size: 12px;
+  color: #334155;
+  margin-top: 6px;
+  min-height: 16px;
+}
+
+/* شاشة قفل كلمة المرور */
+.shami-ext-lock {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  background: #0f172a;
+  color: #ffffff;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  direction: rtl;
+}
+
+.shami-ext-lock.active {
+  display: flex;
+}
+
+.shami-ext-lock-box {
+  width: 100%;
+  max-width: 340px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 22px 18px;
+  text-align: center;
+}
+
+.shami-ext-lock-box h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.shami-ext-lock-box p {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.shami-ext-lock-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #475569;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 16px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+/* منطقة الطباعة المخصصة */
+#shami-ext-print-area {
+  display: none;
+}
+
+@media print {
+  .shami-ext-fab,
+  .shami-ext-backdrop,
+  .shami-ext-drawer,
+  .shami-ext-lock {
+    display: none !important;
+  }
+  body.shami-ext-printing > *:not(#shami-ext-print-area) {
+    display: none !important;
+  }
+  #shami-ext-print-area {
+    display: block !important;
+    direction: rtl;
+    text-align: right;
+    color: #000000;
+    background: #ffffff;
+    padding: 12px;
+    font-family: inherit;
+  }
+  #shami-ext-print-area table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+  #shami-ext-print-area th,
+  #shami-ext-print-area td {
+    border: 1px solid #444;
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+}
